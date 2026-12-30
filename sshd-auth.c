@@ -187,11 +187,25 @@ privsep_child_demote(void)
 	/* Demote the child */
 	if (privsep_chroot) {
 		/* Change our root directory */
+#ifdef __redox__
+		/*
+		 * Redox has no chroot(); processes are confined with scheme
+		 * namespaces instead. Continue without the chroot and rely on
+		 * dropping to the unprivileged privsep user below.
+		 */
+		if (chroot(_PATH_PRIVSEP_CHROOT_DIR) == -1)
+			debug("chroot(\"%s\"): %s; continuing without it",
+			    _PATH_PRIVSEP_CHROOT_DIR, strerror(errno));
+		if (chdir(_PATH_PRIVSEP_CHROOT_DIR) == -1)
+			fatal("chdir(\"%s\"): %s", _PATH_PRIVSEP_CHROOT_DIR,
+			    strerror(errno));
+#else
 		if (chroot(_PATH_PRIVSEP_CHROOT_DIR) == -1)
 			fatal("chroot(\"%s\"): %s", _PATH_PRIVSEP_CHROOT_DIR,
 			    strerror(errno));
 		if (chdir("/") == -1)
 			fatal("chdir(\"/\"): %s", strerror(errno));
+#endif
 
 		/*
 		 * Drop our privileges
