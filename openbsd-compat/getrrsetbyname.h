@@ -54,9 +54,11 @@
 
 #include <sys/types.h>
 #include <netinet/in.h>
+#ifndef __redox__
 #include <arpa/nameser.h>
-#include <netdb.h>
 #include <resolv.h>
+#endif
+#include <netdb.h>
 
 #ifndef HFIXEDSZ
 #define HFIXEDSZ 12

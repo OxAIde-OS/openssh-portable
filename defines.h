@@ -48,8 +48,9 @@ enum
  * netinet/in.h.
  */
 
-#ifdef HAVE_CYGWIN
+#if defined(HAVE_CYGWIN) || defined(__redox__)
 #define IPPORT_RESERVED 0
+#define IN_LOOPBACKNET 127
 #endif
 
 /*
@@ -465,10 +466,19 @@ struct winsize {
 
 #ifdef MAIL_DIRECTORY
 # define _PATH_MAILDIR MAIL_DIRECTORY
+#else
+# define _PATH_MAILDIR "/var/mail"
 #endif
 
 #ifndef _PATH_NOLOGIN
 # define _PATH_NOLOGIN "/etc/nologin"
+#endif
+
+#ifndef ST_RDONLY
+#define ST_RDONLY	1
+#endif
+#ifndef ST_NOSUID
+#define ST_NOSUID	2
 #endif
 
 /* Define this to be the path of the xauth program. */

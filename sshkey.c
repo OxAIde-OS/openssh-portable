@@ -45,7 +45,9 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#ifndef __redox__
 #include <resolv.h>
+#endif
 #include <time.h>
 #include <util.h>
 
